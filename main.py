@@ -3,7 +3,7 @@ from game.game_engine import GameEngine
 
 # Initialize pygame/Start application
 pygame.init()
-
+pygame.mixer.init() 
 # Screen dimensions
 WIDTH, HEIGHT = 800, 600
 SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -32,10 +32,14 @@ def main():
         engine.update()
         engine.render(SCREEN)
 
+        # 🔥 Game over now shows replay menu instead of quitting
+        engine.check_game_over(SCREEN)
+
         pygame.display.flip()
         clock.tick(FPS)
 
     pygame.quit()
+
 
 if __name__ == "__main__":
     main()
